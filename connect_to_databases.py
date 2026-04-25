@@ -3,11 +3,11 @@ import mysql.connector
 
 # define a connection object. add values to a file and import file connector.cfn
 conn = mysql.connector.connect(
-    host='localhost',
-    port=3306,
-    database='BudgetApp',
-    user='Jsmith',
-    password='Question1521!'
+    host='',
+    port='',
+    database='',
+    user='',
+    password='!'
 )
 
 # verify the connection information
