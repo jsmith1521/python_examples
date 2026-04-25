@@ -1,11 +1,13 @@
 from flask import Flask, request, g, jsonify
 import requests
-from connect_to_databases import conn
+from connect_to_databases import get_connection as connection
 from google import genai
 from markupsafe import escape
 
+conn, cursor = connection()
+
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'your-secret-key'
+app.config['SECRET_KEY'] = 'e4bue6ub$GV#B*$BEEV454qv32qlo$%BYV&$NBV#%QVB%&#BWm'
 PUBLIC_PATHS = ['/get_available_budget_dates', '/health,' '/docs']
 
 
@@ -28,7 +30,6 @@ def check_authentication():
 # Query Database to get data
 @app.route("/get_available_budget_dates", methods=['GET'])
 def get_available_budget_dates():
-    cursor = conn.cursor()
     cursor.execute(
         "SELECT distinct name, budgetMonthYear FROM incoming_data_table where user_id = %s Order By budgetMonthYear",
         [1])
@@ -71,24 +72,11 @@ def rest_api_call():
         return None
 
 
-# Integrating/using Gemini AI
-@app.route("/genai", methods=['GET'])
-def genai_function():
-    # The client gets the API key from the environment variable `GEMINI_API_KEY`.
-    client = genai.Client()
-
-    response = client.models.generate_content(
-        model="gemini-3-flash-preview", contents="Explain how AI works in a few words"
-    )
-    return response.text
-
-
 # Delete a database row or data
 @app.route("/deleteRow", methods=['DELETE'])
 def delete_row():
     row_to_delete = request.args.get('rowToDelete')
     table_name = request.args.get('tableName')
-    cursor = conn.cursor()
     sql = "DELETE FROM %s WHERE id = %s"
     prams = (table_name, row_to_delete)
     cursor.execute(sql, prams)
@@ -144,7 +132,6 @@ def insert_or_update_data(data):
                     tableData['datePaid'] = str(posts[post])
                     i += 1
             if i % 6 == 0 & i != 0:
-                cursor = conn.cursor()
                 if rowToUpdate == 0:
                     sql = ("INSERT INTO %s "
                            "("
@@ -212,23 +199,3 @@ def validateData(posts, required):
 
     }
 
-
-# File handing
-# @app.route("/saveProfileImage", methods=['get'])
-# def save_profile_image():
-    # uploads_dir = profilepictures/;
-    # posts = Request->all();
-    # profilePicture = (string) posts[profilePicture];
-    # tmp_name = time().
-    # .. Request->file(profilePicture)->getClientOriginalExtension();
-    # Request->file(profilePicture)->storeAs(uploads_dir, tmp_name, azure);
-    # DB::table(users)
-    # ->where(id, =, Request->user()->id)
-    # ->update([profile_picture = > profilePicture]);
-    # data = [
-    #     message = > Saved profile picture successfully,
-    # profile_picture = > tmp_name,
-    # ];
-    # return response()->json(data);
-    # name = request.args.get("name", "save_profile_image")
-    # return f"Hello, {escape(name)}!"
