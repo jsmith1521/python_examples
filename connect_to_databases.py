@@ -4,11 +4,11 @@ import mysql.connector
 
 def get_connection():
     conn = mysql.connector.connect(
-        host='localhost',
-        port=3306,
-        database='BudgetApp',
-        user='Jsmith',
-        password='Question1521!'
+        host='',
+        port=,
+        database='',
+        user='',
+        password=''
     )
     # verify the connection information
     print('The user ' + conn.user + ' is connected to the '
