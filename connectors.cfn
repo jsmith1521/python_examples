@@ -1,0 +1,7 @@
+[Client]
+connection=mysql
+host=localhost
+port=3306
+database=BudgetApp
+user=Jsmith
+password=Question1521!
